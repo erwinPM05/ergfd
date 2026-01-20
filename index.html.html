@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación Matrimonio Civil</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+body{
+  margin:0;
+  font-family:'Playfair Display','Georgia',serif;
+  background:#f5eee0;
+}
+video{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+.overlay{
+  background:rgba(245,238,224,.75);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.card{
+  width:100%;
+  max-width:720px;
+  background:rgba(255,255,255,.9);
+  border-radius:24px;
+  padding:28px;
+  text-align:center;
+  box-shadow:0 18px 35px rgba(0,0,0,.25);
+  color:#6a5a3c;
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp 1s ease forwards;
+}
+@keyframes fadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+h1{color:#c1a45f;letter-spacing:1px;font-size:1.8em;}
+h2{color:#8c7a4f;font-weight:normal;font-size:1.2em;}
+.names{font-size:1.2em;margin:22px 0;}
+.names span{display:block;font-size:.85em;color:#7a6a48;}
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:24px 0;
+}
+.time{
+  background:rgba(193,164,95,.18);
+  padding:10px;
+  border-radius:16px;
+  min-width:70px;
+}
+.time strong{
+  font-size:1.3em;
+  color:#c1a45f;
+}
+.section{
+  margin-top:26px;
+}
+.section h2{
+  color:#c1a45f;
+  margin-bottom:10px;
+}
+.buttons{
+  margin-top:26px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.btn{
+  padding:14px;
+  border-radius:26px;
+  color:#fff;
+  text-decoration:none;
+  font-size:.95em;
+}
+.map{background:#c1a45f;}
+.yes{background:#9e874f;}
+.maybe{background:#cbb47a;}
+.no{background:#9b9b9b;}
+footer{
+  margin-top:24px;
+  font-style:italic;
+  color:#6f6f6f;
+}
+.music-btn{
+  position:fixed;
+  bottom:16px;
+  right:16px;
+  background:#c1a45f;
+  color:#fff;
+  border:none;
+  border-radius:50%;
+  width:52px;
+  height:52px;
+  font-size:12px;
+  cursor:pointer;
+  box-shadow:0 6px 16px rgba(0,0,0,.3);
+  z-index:5;
+}
+@media(min-width:768px){
+  .card{
+    padding:40px;
+  }
+  h1{font-size:2.2em;}
+  .names{font-size:1.5em;}
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline>
+  <source src="WhatsApp Video 2026-01-19 at 10.43.56 PM.mp4" type="video/mp4">
+</video>
+
+<audio id="bgMusic" loop>
+  <source src="sugar-maroon5.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">Play</button>
+
+<div class="overlay">
+<div class="card">
+
+<h1>Matrimonio Civil</h1>
+<h2>Un doble sí al amor</h2>
+
+<p>Tenemos el honor de invitarte a compartir un momento único</p>
+
+<div class="names">
+<strong>Erwin & Esthefani</strong>
+<span>y</span>
+<strong>Rubí & Gabriel</strong>
+<span>Dos hermanos · Dos historias · Un mismo día</span>
+</div>
+
+<p><strong>04 de julio de 2026</strong><br><strong>7:00 p. m.</strong></p>
+
+<div class="countdown">
+<div class="time"><strong id="d"></strong><br>Días</div>
+<div class="time"><strong id="h"></strong><br>Horas</div>
+<div class="time"><strong id="m"></strong><br>Min</div>
+<div class="time"><strong id="s"></strong><br>Seg</div>
+</div>
+
+<p><strong>Recepción</strong><br>Local <strong>APIZD</strong><br>San Juan de Miraflores</p>
+
+<div class="section">
+<h2>Programa</h2>
+<p>7:00 p. m. Ceremonia Civil</p>
+<p>8:00 p. m. Recepción</p>
+<p>9:00 p. m. Brindis</p>
+</div>
+
+<div class="section">
+<h2>Código de Vestimenta</h2>
+<p>Formal elegante</p>
+</div>
+
+<div class="section">
+<h2>Regalos</h2>
+<p>Tu presencia es nuestro mejor regalo</p>
+</div>
+
+<div class="buttons">
+<a class="btn map" href="https://www.google.com/maps/search/?api=1&query=APIZD+San+Juan+de+Miraflores">Ver ubicación</a>
+<a class="btn yes" href="https://wa.me/51902223052?text=Confirmo%20mi%20asistencia%20al%20matrimonio.">Confirmar asistencia</a>
+<a class="btn maybe" href="https://wa.me/51902223052?text=Tal%20vez%20pueda%20asistir,%20les%20confirmo%20pronto.">Tal vez asistiré</a>
+<a class="btn no" href="https://wa.me/51902223052?text=No%20podré%20asistir,%20les%20deseo%20lo%20mejor.">No podré asistir</a>
+</div>
+
+<footer>Con amor, las familias que hoy se unen</footer>
+
+</div>
+</div>
+
+<script>
+const e=new Date('2026-07-04T19:00:00-05:00').getTime();
+setInterval(()=>{
+const n=new Date().getTime(),d=e-n;
+if(d>=0){
+document.getElementById('d').innerHTML=Math.floor(d/86400000);
+document.getElementById('h').innerHTML=Math.floor(d/3600000%24);
+document.getElementById('m').innerHTML=Math.floor(d/60000%60);
+document.getElementById('s').innerHTML=Math.floor(d/1000%60);
+}},1000);
+
+const music=document.getElementById("bgMusic");
+music.volume=0.25;
+let playing=false;
+function toggleMusic(){
+  if(!playing){
+    music.play();
+    document.querySelector(".music-btn").innerText="Pause";
+  }else{
+    music.pause();
+    document.querySelector(".music-btn").innerText="Play";
+  }
+  playing=!playing;
+}
+</script>
+
+</body>
+</html>
